@@ -1,47 +1,110 @@
-# Snowflake + dbt ELT Pipeline (Starter Project)
-
-> This is a starter implementation/template. Run it in your own Snowflake and dbt environment, validate each step, and update this README with what you actually execute before presenting it as a completed project.
+# Snowflake and dbt ELT Pipeline
 
 ## Overview
-A small ELT example showing how raw order data can be loaded into Snowflake, incrementally processed, and transformed into analytics models with dbt.
 
-## Architecture
-Source files → Snowflake stage / Snowpipe → RAW table → Stream + Task → dbt staging model → dbt mart
+This project focuses on an ELT data workflow using Snowflake and dbt. It covers the process of loading raw data, organizing it into structured models, and transforming it into a format suitable for analytical queries.
 
-## Contents
-- `snowflake/01_setup.sql` — database, schema, warehouse, file format, stage, raw table, pipe, stream, task.
-- `snowflake/02_sample_data.sql` — optional sample rows for local testing.
-- `snowflake/03_validation.sql` — basic row-count and object checks.
-- `dbt_project/` — dbt project with source declaration, staging model, mart model, and schema tests.
-- `dbt_project/profiles.yml.example` — example profile; copy to your local `~/.dbt/profiles.yml` and replace placeholders.
+## Technologies Used
+- Snowflake
+- SQL
+- dbt
+- Python
 
-## Requirements
-- Snowflake account with permissions to create the objects used below.
-- Python and dbt Core with the `dbt-snowflake` adapter, or a dbt Cloud project.
-- A Snowflake stage/file ingestion setup if testing Snowpipe end-to-end.
+## Workflow
 
-## Setup
-1. Review `snowflake/01_setup.sql`. Change database, schema, warehouse, and role names if needed.
-2. Run the SQL in a Snowflake worksheet using a role with the required privileges.
-3. For a Snowpipe test, upload a CSV matching `orders.csv` to the stage path and configure the pipe notification integration appropriate for your cloud provider. The pipe in the template is intentionally a placeholder and may need cloud-specific notification settings.
-4. For a simple first test without cloud storage, insert sample rows using `snowflake/02_sample_data.sql`.
-5. Copy `dbt_project/profiles.yml.example` to `~/.dbt/profiles.yml` and replace the placeholders. Do not commit real credentials.
-6. From `dbt_project/`, run:
-   ```bash
-   dbt debug
-   dbt run
-   dbt test
-   dbt docs generate
-   ```
+**1. Data Setup**
+- Create the Snowflake database, schema, warehouse and required tables.
+- Prepare sample order data for processing.
+- Organize raw data within the source schema.
 
-## Data model
-- `stg_orders`: cleans and standardizes raw order fields.
-- `fct_orders`: one row per order, with order amount and status.
+**2. Data Transformation**
+- Define source tables in dbt.
+- Create staging models to standardize raw order data.
+- Build fact models for structured analytical data.
 
-## Security
-Never commit passwords, private keys, tokens, account identifiers, or populated credential files. Keep `profiles.yml` out of Git and use environment variables or a secrets manager.
+**3. Data Validation**
+- Perform SQL-based data validation.
+- Add dbt tests for model quality.
+- Maintain model and source documentation.
 
-## Before publishing
-- Execute the SQL and dbt commands in your own environment.
-- Replace this starter README with an accurate record of what you implemented and tested.
-- Add screenshots only after removing account names, identifiers, customer data, and credentials.
+## Project Structure
+
+```text
+snowflake-dbt-elt-pipeline/
+├── snowflake/
+│   ├── 01_setup.sql
+│   ├── 02_sample_data.sql
+│   └── 03_validation.sql
+├── dbt_project/
+│   ├── models/
+│   │   ├── staging/
+│   │   └── marts/
+│   ├── dbt_project.yml
+│   └── profiles.yml.example
+├── README.md
+└── .gitignore
+```
+
+## Key Concepts
+- ELT workflow
+- Snowflake data warehousing
+- SQL transformations
+- dbt staging and fact models
+- Data validation and testing
+- Source definitions and documentation
+
+- # Databricks Medallion Data Pipeline
+
+## Overview
+
+This project demonstrates a data processing pipeline using the Medallion Architecture in Databricks. Using PySpark and Delta Lake, the pipeline processes order data through Bronze, Silver, and Gold layers, with each layer performing a specific stage of data processing.
+
+## Technologies Used
+- Databricks
+- Python
+- PySpark
+- Delta Lake
+- JSON
+
+## Pipeline Architecture
+
+**1. Bronze Layer – Data Ingestion**
+- Read raw order records from JSON files.
+- Add ingestion timestamps and source-file details.
+- Store the ingested data in Delta format.
+
+**2. Silver Layer – Data Transformation**
+- Convert columns into appropriate data types.
+- Standardize order status values.
+- Filter invalid records.
+- Remove duplicate order IDs.
+
+**3. Gold Layer – Data Aggregation**
+- Group order data by date and status.
+- Calculate order counts.
+- Calculate total and average order amounts.
+- Prepare aggregated data for analytical use.
+
+## Project Structure
+
+```text
+databricks-medallion-data-pipeline/
+├── data/
+│   └── orders_sample.json
+├── src/
+│   ├── 01_bronze_ingestion.py
+│   ├── 02_silver_transformation.py
+│   └── 03_gold_aggregation.py
+├── docs/
+│   └── architecture.md
+├── README.md
+└── .gitignore
+```
+
+## Key Concepts
+- Medallion Architecture
+- Batch data ingestion
+- PySpark data transformations
+- Delta Lake storage
+- Data cleaning and validation
+- Aggregation and analytical data processing
