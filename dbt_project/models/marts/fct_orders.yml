@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Analytics fact table containing one row per order.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: order_amount
+        tests:
+          - not_null

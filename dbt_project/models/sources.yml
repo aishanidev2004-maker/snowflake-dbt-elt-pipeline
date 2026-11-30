@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DE_DEMO
+    schema: RAW
+    tables:
+      - name: orders_incremental
+        description: Incrementally loaded order records from Snowflake.
